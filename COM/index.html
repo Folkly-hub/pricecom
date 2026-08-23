@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="siteTitle">PC Price Compare - เปรียบเทียบราคาคอมพิวเตอร์ Advice, JIB, iHAVECPU</title>
+    <meta name="description" content="เปรียบเทียบราคาอุปกรณ์คอมพิวเตอร์และฮาร์ดแวร์ Advice, JIB, iHAVECPU เช็คราคาที่ถูกที่สุดได้ในที่เดียว">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="javascript:void(0)" onclick="navigateTo('home')" class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">PC <span>Price Compare</span><span class="logo-badge">DEMO</span></div>
+            </a>
+
+            <!-- Header Search Bar -->
+            <div class="header-search">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="headerSearchInput" class="search-input" placeholder="ค้นหา CPU, การ์ดจอ, RAM, SSD, เมนบอร์ด..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+                </div>
+                <div id="headerSearchDropdown" class="search-dropdown"></div>
+            </div>
+
+            <!-- Nav Links (SPA) -->
+            <nav class="nav-menu">
+                <a href="javascript:void(0)" onclick="navigateTo('home')" class="nav-link active" data-tab="home" data-i18n="navHome">หน้าแรก</a>
+                <a href="javascript:void(0)" onclick="navigateTo('home'); setTimeout(() => document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'}), 100);" class="nav-link" data-i18n="navProducts">สินค้าทั้งหมด</a>
+                <a href="javascript:void(0)" onclick="navigateTo('compare')" class="nav-link" data-tab="compare">
+                    <span data-i18n="navCompare">เปรียบเทียบ</span>
+                    <span class="nav-badge compare-badge-count" style="display: none;">0</span>
+                </a>
+                <a href="javascript:void(0)" onclick="navigateTo('favorites')" class="nav-link" data-tab="favorites">
+                    <span data-i18n="navFavorites">รายการโปรด ❤️</span>
+                    <span class="nav-badge favorites-badge-count" style="display: none;">0</span>
+                </a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="th" onclick="setLanguage('th')">TH</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" class="nav-link active" data-tab="home" data-i18n="navHome">หน้าแรก</a>
+        <a href="javascript:void(0)" onclick="navigateTo('home'); setTimeout(() => document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'}), 100);" class="nav-link" data-i18n="navProducts">สินค้าทั้งหมด</a>
+        <a href="javascript:void(0)" onclick="navigateTo('compare')" class="nav-link" data-tab="compare"><span data-i18n="navCompare">เปรียบเทียบ</span> (<span class="compare-badge-count">0</span>)</a>
+        <a href="javascript:void(0)" onclick="navigateTo('favorites')" class="nav-link" data-tab="favorites"><span data-i18n="navFavorites">รายการโปรด ❤️</span> (<span class="favorites-badge-count">0</span>)</a>
+        <div style="display: flex; gap: 8px; margin-top: 10px;">
+            <button class="lang-btn active" data-lang="th" onclick="setLanguage('th')">🇹🇭 ภาษาไทย</button>
+            <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
+        </div>
+    </div>
+
+    <!-- MAIN SPA VIEWS -->
+    <main>
+        <!-- ==================== VIEW 1: HOME & CATALOG ==================== -->
+        <div id="homeView">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-glow"></div>
+                <div class="container hero-content">
+                    <div class="hero-tag" data-i18n="heroTag">⚡ เปรียบเทียบราคาอุปกรณ์คอมพิวเตอร์ Advice, JIB, iHAVECPU</div>
+                    <h1 class="hero-title">
+                        <span data-i18n="heroTitle1">เปรียบเทียบราคา PC.</span><br>
+                        <span class="hero-title-gradient" data-i18n="heroTitle2">หาดีลที่คุ้มที่สุด.</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="heroSubtitle">
+                        เช็คราคาอุปกรณ์คอมพิวเตอร์และฮาร์ดแวร์จาก 3 ร้านดังในไทยได้ครบในที่เดียว — Advice, JIB และ iHAVECPU
+                    </p>
+
+                    <!-- Hero Search Bar -->
+                    <div class="hero-search-box">
+                        <div class="hero-search-wrapper">
+                            <span style="font-size: 1.2rem; color: var(--text-muted); margin-right: 8px;">🔍</span>
+                            <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="ค้นหา CPU, GPU, RAM, SSD, เมนบอร์ด, พาวเวอร์..." data-i18n-placeholder="heroSearchPlaceholder" />
+                            <button class="hero-search-btn" id="heroSearchBtn" data-i18n="heroSearchBtn">เช็คราคาเลย</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Tags -->
+                    <div class="quick-tags">
+                        <span data-i18n="popularLabel">ยอดนิยม:</span>
+                        <span class="tag-item" onclick="applyQuickSearch('5060')">RTX 5060</span>
+                        <span class="tag-item" onclick="applyQuickSearch('7800X3D')">Ryzen 7 7800X3D</span>
+                        <span class="tag-item" onclick="applyQuickSearch('DDR5 32GB')">DDR5 32GB</span>
+                        <span class="tag-item" onclick="applyQuickSearch('Samsung 990')">Samsung 990 EVO</span>
+                        <span class="tag-item" onclick="applyQuickSearch('B650')">B650 Motherboard</span>
+                    </div>
+
+                    <!-- Stores Compared Bar -->
+                    <div class="hero-stores-bar">
+                        <div class="store-chip advice">
+                            <span class="store-logo-dot advice"></span>
+                            Advice Online
+                        </div>
+                        <div class="store-chip jib">
+                            <span class="store-logo-dot jib"></span>
+                            JIB Computer Group
+                        </div>
+                        <div class="store-chip ihavecpu">
+                            <span class="store-logo-dot ihavecpu"></span>
+                            iHAVECPU
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <span class="section-badge" data-i18n="categoriesTitle">หมวดหมู่อุปกรณ์ PC</span>
+                            <h2 class="section-title" data-i18n="categoriesTitle">Explore by Component</h2>
+                        </div>
+                        <span class="section-subtitle" data-i18n="categoriesSubtitle">คลิกเพื่อกรองสินค้าตามประเภท</span>
+                    </div>
+
+                    <div class="categories-grid">
+                        <div class="category-card active" data-cat="All" onclick="selectCategory('All')">
+                            <div class="category-icon">⚡</div>
+                            <div class="category-name" data-i18n="catAll">ทั้งหมด</div>
+                            <div class="category-count">33 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="GPU" onclick="selectCategory('GPU')">
+                            <div class="category-icon">🎮</div>
+                            <div class="category-name" data-i18n="catGPU">การ์ดจอ (GPU)</div>
+                            <div class="category-count">6 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="CPU" onclick="selectCategory('CPU')">
+                            <div class="category-icon">🧠</div>
+                            <div class="category-name" data-i18n="catCPU">ซีพียู (CPU)</div>
+                            <div class="category-count">6 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="RAM" onclick="selectCategory('RAM')">
+                            <div class="category-icon">⚡</div>
+                            <div class="category-name" data-i18n="catRAM">แรม (RAM)</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="SSD" onclick="selectCategory('SSD')">
+                            <div class="category-icon">💾</div>
+                            <div class="category-name" data-i18n="catSSD">เอสเอสดี (SSD)</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="Motherboard" onclick="selectCategory('Motherboard')">
+                            <div class="category-icon">🔌</div>
+                            <div class="category-name" data-i18n="catMotherboard">เมนบอร์ด (MB)</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="PSU" onclick="selectCategory('PSU')">
+                            <div class="category-icon">⚡</div>
+                            <div class="category-name" data-i18n="catPSU">พาวเวอร์ (PSU)</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="Case" onclick="selectCategory('Case')">
+                            <div class="category-icon">🖥️</div>
+                            <div class="category-name" data-i18n="catCase">เคส (Case)</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="Monitor" onclick="selectCategory('Monitor')">
+                            <div class="category-icon">📺</div>
+                            <div class="category-name" data-i18n="catMonitor">จอมอนิเตอร์</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                        <div class="category-card" data-cat="Cooler" onclick="selectCategory('Cooler')">
+                            <div class="category-icon">❄️</div>
+                            <div class="category-name" data-i18n="catCooler">พัดลม/ชุดน้ำ</div>
+                            <div class="category-count">3 รายการ</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Highlights / Best Deals Section -->
+            <section class="section" style="background: rgba(17, 24, 39, 0.4); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <span class="section-badge" data-i18n="dealsBadge">ส่วนต่างราคามากที่สุด</span>
+                            <h2 class="section-title" data-i18n="dealsTitle">🔥 ดีลสุดคุ้ม & ส่วนต่างราคา</h2>
+                        </div>
+                        <div class="deals-tabs">
+                            <button class="tab-btn active" data-deal-type="deals" onclick="switchHighlightTab('deals', this)" data-i18n="tabDeals">🔥 ดีลสุดคุ้ม</button>
+                            <button class="tab-btn" data-deal-type="value" onclick="switchHighlightTab('value', this)" data-i18n="tabValue">💰 คุ้มค่าที่สุด</button>
+                            <button class="tab-btn" data-deal-type="drops" onclick="switchHighlightTab('drops', this)" data-i18n="tabDrops">📉 ลดราคาลงเยอะ</button>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="highlightsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Main Product Catalog & Filter Layout -->
+            <section class="section" id="catalogSection">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <span class="section-badge" data-i18n="catalogBadge">ค้นหา & กรองสินค้า</span>
+                            <h2 class="section-title" data-i18n="catalogTitle">รายการสินค้าฮาร์ดแวร์ทั้งหมด</h2>
+                        </div>
+                        <span class="section-subtitle">Advice vs JIB vs iHAVECPU</span>
+                    </div>
+
+                    <div class="catalog-layout">
+                        <!-- Filter Sidebar -->
+                        <aside class="filter-sidebar">
+                            <div class="filter-header">
+                                <h3 class="filter-title" data-i18n="filterHeading">ตัวกรองสินค้า</h3>
+                                <button class="filter-reset-btn" onclick="resetAllFilters()" data-i18n="filterReset">ล้างตัวกรอง</button>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="filter-group-title" data-i18n="filterCategory">หมวดหมู่สินค้า</div>
+                                <div class="filter-options" id="categoryFilterOptions">
+                                    <label class="filter-checkbox">
+                                        <input type="radio" name="catFilter" value="All" checked onchange="onCategoryFilterChange(this.value)">
+                                        <span data-i18n="catAll">ทั้งหมด</span>
+                                    </label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="GPU" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catGPU">การ์ดจอ (GPU)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="CPU" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catCPU">ซีพียู (CPU)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="RAM" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catRAM">แรม (RAM)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="SSD" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catSSD">เอสเอสดี (SSD)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="Motherboard" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catMotherboard">เมนบอร์ด (MB)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="PSU" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catPSU">พาวเวอร์ (PSU)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="Case" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catCase">เคส (Case)</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="Monitor" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catMonitor">จอมอนิเตอร์</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="catFilter" value="Cooler" onchange="onCategoryFilterChange(this.value)"><span data-i18n="catCooler">พัดลม/ชุดน้ำ</span></label>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="filter-group-title" data-i18n="filterStore">ร้านค้าที่จำหน่าย</div>
+                                <div class="filter-options">
+                                    <label class="filter-checkbox">
+                                        <input type="radio" name="storeFilter" value="All" checked onchange="onStoreFilterChange(this.value)">
+                                        <span data-i18n="storeAll">ทุกร้านค้า</span>
+                                    </label>
+                                    <label class="filter-checkbox"><input type="radio" name="storeFilter" value="Advice" onchange="onStoreFilterChange(this.value)"><span>Advice</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="storeFilter" value="JIB" onchange="onStoreFilterChange(this.value)"><span>JIB</span></label>
+                                    <label class="filter-checkbox"><input type="radio" name="storeFilter" value="iHAVECPU" onchange="onStoreFilterChange(this.value)"><span>iHAVECPU</span></label>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="filter-group-title" data-i18n="filterPriceRange">ช่วงราคา (บาท)</div>
+                                <div class="price-inputs-row">
+                                    <input type="number" id="minPriceInput" placeholder="Min" class="price-field" min="0" step="500">
+                                    <span style="color: var(--text-muted);">-</span>
+                                    <input type="number" id="maxPriceInput" placeholder="Max" class="price-field" min="0" step="500">
+                                </div>
+                                <button class="price-apply-btn" onclick="applyPriceFilter()" data-i18n="priceApply">ใช้ตัวกรองราคา</button>
+                            </div>
+                        </aside>
+
+                        <!-- Catalog Content -->
+                        <div class="catalog-content">
+                            <div class="catalog-toolbar">
+                                <div class="catalog-results-count">
+                                    <span data-i18n="showingCount">แสดงสินค้า</span> <strong id="catalogCount">0</strong> <span data-i18n="itemsUnit">รายการ</span>
+                                </div>
+                                <div class="sort-wrapper">
+                                    <label class="sort-label" for="sortSelect" data-i18n="sortByLabel">เรียงตาม:</label>
+                                    <select id="sortSelect" class="sort-select" onchange="onSortChange(this.value)">
+                                        <option value="price-asc" data-i18n="sortPriceAsc">ราคาถูกที่สุด → แพงที่สุด</option>
+                                        <option value="price-desc" data-i18n="sortPriceDesc">ราคาแพงที่สุด → ถูกที่สุด</option>
+                                        <option value="savings-desc" data-i18n="sortSavingsDesc">ส่วนต่างประหยัดได้มากที่สุด</option>
+                                        <option value="name-asc" data-i18n="sortNameAsc">ชื่อสินค้า ก-ฮ / A-Z</option>
+                                        <option value="name-desc" data-i18n="sortNameDesc">ชื่อสินค้า ฮ-ก / Z-A</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="products-grid" id="catalogGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ==================== VIEW 2: COMPARE MATRIX ==================== -->
+        <div id="compareView" style="display: none;">
+            <div class="container compare-container">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="section-badge" data-i18n="compareHeading">เมทริกซ์เปรียบเทียบฮาร์ดแวร์</span>
+                        <h1 class="section-title" data-i18n="compareHeading">Hardware Comparison Matrix</h1>
+                    </div>
+                    <span class="section-subtitle" id="compareCountBadge">0 จาก 3 รายการ</span>
+                </div>
+
+                <div class="compare-top-bar">
+                    <label class="compare-toggle-diff">
+                        <input type="checkbox" id="toggleDiffCheckbox">
+                        <span data-i18n="compareToggleDiff">ไฮไลต์จุดที่ราคาและสเปกแตกต่างกัน</span>
+                    </label>
+                    <button class="btn-clear-compare" id="clearCompareBtn" data-i18n="clearCompareList">✕ ล้างรายการเปรียบเทียบ</button>
+                </div>
+
+                <div class="empty-state-view" id="compareEmptyState" style="display: none;">
+                    <div class="empty-state-icon">⇄</div>
+                    <h2 class="empty-state-title" data-i18n="compareEmptyTitle">ยังไม่มีสินค้าในรายการเปรียบเทียบ</h2>
+                    <p class="empty-state-desc" data-i18n="compareEmptyDesc">
+                        เลือกอุปกรณ์ PC สูงสุด 3 ชิ้นเพื่อนำมาเทียบราคาและสเปกข้างเคียงกันได้เลย
+                    </p>
+                    <button class="btn-primary-action" style="display: inline-flex; max-width: 260px;" onclick="navigateTo('home'); setTimeout(() => document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'}), 100);" data-i18n="browseCatalogBtn">
+                        เลือกดูสินค้าในแคตตาล็อก
+                    </button>
+                </div>
+
+                <div class="compare-matrix-wrap" id="compareMatrixWrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr id="compareHeaderRow"></tr>
+                        </thead>
+                        <tbody id="compareTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 3: FAVORITES & OPTIMIZER ==================== -->
+        <div id="favoritesView" style="display: none;">
+            <div class="container" style="padding: 2.5rem 1.5rem;">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="section-badge" data-i18n="favHeading">รายการสินค้าที่บันทึก & ระบบคำนวณราคาจัดสเปก</span>
+                        <h1 class="section-title" data-i18n="favHeading">Saved Hardware & Build Optimizer</h1>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="section-subtitle" id="favoritesCountBadge">0 รายการที่บันทึก</span>
+                        <button class="btn-clear-compare" id="clearFavoritesBtn" data-i18n="clearFavs">✕ ล้างรายการโปรด</button>
+                    </div>
+                </div>
+
+                <div class="empty-state-view" id="favoritesEmptyState" style="display: none; margin-bottom: 3rem;">
+                    <div class="empty-state-icon">❤️</div>
+                    <h2 class="empty-state-title" data-i18n="favEmptyTitle">ยังไม่มีสินค้าในรายการโปรด</h2>
+                    <p class="empty-state-desc" data-i18n="favEmptyDesc">
+                        กดปุ่ม ❤️ ที่การ์ดสินค้าเพื่อบันทึกและให้ระบบคำนวณราคารวมจัดสเปกคอมให้คุณ
+                    </p>
+                    <button class="btn-primary-action" style="display: inline-flex; max-width: 260px;" onclick="navigateTo('home'); setTimeout(() => document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'}), 100);" data-i18n="browseCatalogBtn">
+                        เลือกดูสินค้าในแคตตาล็อก
+                    </button>
+                </div>
+
+                <div id="favoritesContent">
+                    <div class="favorites-summary-card">
+                        <div class="section-title-wrap">
+                            <span class="section-badge" style="color: var(--accent-emerald);" data-i18n="optimizerBadge">💡 ระบบคำนวณราคาจัดสเปกคอมที่ดีที่สุด</span>
+                            <h2 style="font-size: 1.5rem;" data-i18n="optimizerHeading">เปรียบเทียบราคารวมจัดสเปกคอมแยกตามร้าน</h2>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;" data-i18n="optimizerDesc">
+                                คำนวณราคารวมหากซื้อจากร้านเดียวทั้งหมด เปรียบเทียบกับการเลือกซื้อแต่ละชิ้นจากร้านที่ถูกที่สุด
+                            </p>
+                        </div>
+
+                        <div class="optimizer-grid">
+                            <div class="optimizer-box optimal">
+                                <span class="optimizer-title" style="color: var(--accent-emerald);" data-i18n="optMixedTitle">🏆 ราคารวมถูกที่สุด (ซื้อแยกชิ้นตามร้านที่ถูก)</span>
+                                <div class="optimizer-price" id="optimalTotalAmount">฿0</div>
+                                <span class="optimizer-sub" style="color: #6ee7b7;" data-i18n="optMixedSub">ประหยัดเงินได้คุ้มที่สุด</span>
+                            </div>
+
+                            <div class="optimizer-box">
+                                <span class="optimizer-title" style="color: var(--store-advice);" data-i18n="optAdviceTitle">ซื้อจาก Advice ทั้งหมด</span>
+                                <div class="optimizer-price" id="adviceTotalAmount">฿0</div>
+                                <span class="optimizer-sub" data-i18n="optAdviceSub">รวมทุกชิ้นจาก Advice</span>
+                            </div>
+
+                            <div class="optimizer-box">
+                                <span class="optimizer-title" style="color: var(--store-jib);" data-i18n="optJibTitle">ซื้อจาก JIB ทั้งหมด</span>
+                                <div class="optimizer-price" id="jibTotalAmount">฿0</div>
+                                <span class="optimizer-sub" data-i18n="optJibSub">รวมทุกชิ้นจาก JIB</span>
+                            </div>
+
+                            <div class="optimizer-box">
+                                <span class="optimizer-title" style="color: var(--store-ihavecpu);" data-i18n="optIhaveTitle">ซื้อจาก iHAVECPU ทั้งหมด</span>
+                                <div class="optimizer-price" id="ihaveTotalAmount">฿0</div>
+                                <span class="optimizer-sub" data-i18n="optIhaveSub">รวมทุกชิ้นจาก iHAVECPU</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1.25rem; font-size: 0.95rem; color: #34d399;" id="optimizerSavingsNote"></div>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 2rem; margin-bottom: 1.25rem;">
+                        <h3 style="font-size: 1.3rem;" data-i18n="favSavedItemsTitle">รายการอุปกรณ์ที่บันทึกไว้</h3>
+                    </div>
+                    <div class="products-grid" id="favoritesGrid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Mandatory Thai Disclaimer -->
+            <div class="demo-disclaimer-banner">
+                <div class="disclaimer-icon">⚠️</div>
+                <div class="disclaimer-text" data-i18n="disclaimerNotice">
+                    <strong>ข้อความแจ้งเตือนโหมดทดสอบ (Demo Prototype):</strong> ข้อมูลราคาและสต็อกสินค้าเป็นข้อมูลจำลองเพื่อการสาธิตเท่านั้น ไม่ใช่ราคาจริงแบบเรียลไทม์ และไม่มีความเกี่ยวข้องกับธุรกรรมจริงของ Advice, JIB หรือ iHAVECPU
+                </div>
+            </div>
+
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">⚡</div>
+                        <div class="logo-text">PC <span>Price Compare</span></div>
+                    </div>
+                    <p data-i18n="footerAbout">แพลตฟอร์มต้นแบบสำหรับเปรียบเทียบราคาอุปกรณ์คอมพิวเตอร์และฮาร์ดแวร์ในไทย ช่วยให้ผู้ใช้งานหาดีลที่คุ้มค่าที่สุดได้อย่างรวดเร็ว</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading" data-i18n="footerQuickLinks">เมนูลัด</h4>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="navigateTo('home')" data-i18n="navHome">หน้าแรก</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('home'); setTimeout(() => document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'}), 100);" data-i18n="navProducts">สินค้าทั้งหมด</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('compare')" data-i18n="navCompare">เปรียบเทียบ</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('favorites')" data-i18n="navFavorites">รายการโปรด ❤️</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading" data-i18n="footerStores">ร้านค้าที่เปรียบเทียบ</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.advice.co.th" target="_blank" rel="noopener">Advice Online</a></li>
+                        <li><a href="https://www.jib.co.th" target="_blank" rel="noopener">JIB Computer Group</a></li>
+                        <li><a href="https://www.ihavecpu.com" target="_blank" rel="noopener">iHAVECPU</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading" data-i18n="categoriesTitle">หมวดหมู่อุปกรณ์</h4>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="navigateTo('home'); selectCategory('GPU');" data-i18n="catGPU">การ์ดจอ (GPU)</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('home'); selectCategory('CPU');" data-i18n="catCPU">ซีพียู (CPU)</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('home'); selectCategory('RAM');" data-i18n="catRAM">แรม (RAM)</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateTo('home'); selectCategory('SSD');" data-i18n="catSSD">เอสเอสดี (SSD)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 PC Price Compare. Prototype Demo. All rights reserved.</div>
+                <div>Single Page Application Mode (SPA) • รองรับภาษาไทยสมบูรณ์แบบ</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentFilters = {
+            query: '',
+            category: 'All',
+            store: 'All',
+            minPrice: '',
+            maxPrice: '',
+            sortBy: 'price-asc'
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage();
+            renderHighlights('deals');
+            renderCatalog();
+
+            const heroInput = document.getElementById('heroSearchInput');
+            const heroBtn = document.getElementById('heroSearchBtn');
+            if (heroBtn && heroInput) {
+                heroBtn.addEventListener('click', () => applyQuickSearch(heroInput.value));
+                heroInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') applyQuickSearch(heroInput.value);
+                });
+            }
+        });
+
+        function renderHighlights(type) {
+            const grid = document.getElementById('highlightsGrid');
+            if (!grid) return;
+
+            let items = [];
+            if (type === 'deals') items = window.PC_DATA.getBestDeals(4);
+            else if (type === 'value') items = window.PC_DATA.getCheapestProducts(4);
+            else if (type === 'drops') items = window.PC_DATA.getBiggestPriceDrops(4);
+
+            grid.innerHTML = items.map(p => renderProductCard(p)).join('');
+        }
+
+        function switchHighlightTab(type, btn) {
+            document.querySelectorAll('.deals-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderHighlights(type);
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            const countEl = document.getElementById('catalogCount');
+            if (!grid) return;
+
+            const filtered = window.PC_DATA.filterProducts(currentFilters);
+            if (countEl) countEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state-view" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3 class="empty-state-title">${t('noProductsFound')}</h3>
+                        <p class="empty-state-desc">${t('noProductsDesc')}</p>
+                        <button class="btn-primary-action" style="display: inline-flex; max-width: 180px;" onclick="resetAllFilters()">${t('resetFiltersBtn')}</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+        }
+
+        function selectCategory(catName) {
+            currentFilters.category = catName;
+            
+            document.querySelectorAll('.category-card').forEach(c => {
+                if (c.dataset.cat === catName) c.classList.add('active');
+                else c.classList.remove('active');
+            });
+
+            const radio = document.querySelector(`input[name="catFilter"][value="${catName}"]`);
+            if (radio) radio.checked = true;
+
+            renderCatalog();
+
+            const catSection = document.getElementById('catalogSection');
+            if (catSection) catSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function onCategoryFilterChange(val) {
+            currentFilters.category = val;
+            document.querySelectorAll('.category-card').forEach(c => {
+                if (c.dataset.cat === val) c.classList.add('active');
+                else c.classList.remove('active');
+            });
+            renderCatalog();
+        }
+
+        function onStoreFilterChange(val) {
+            currentFilters.store = val;
+            renderCatalog();
+        }
+
+        function applyPriceFilter() {
+            currentFilters.minPrice = document.getElementById('minPriceInput').value;
+            currentFilters.maxPrice = document.getElementById('maxPriceInput').value;
+            renderCatalog();
+        }
+
+        function onSortChange(val) {
+            currentFilters.sortBy = val;
+            renderCatalog();
+        }
+
+        function applyQuickSearch(term) {
+            currentFilters.query = term;
+            const headerInput = document.getElementById('headerSearchInput');
+            if (headerInput) headerInput.value = term;
+            renderCatalog();
+            const catSection = document.getElementById('catalogSection');
+            if (catSection) catSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetAllFilters() {
+            currentFilters = {
+                query: '',
+                category: 'All',
+                store: 'All',
+                minPrice: '',
+                maxPrice: '',
+                sortBy: 'price-asc'
+            };
+
+            const headerInput = document.getElementById('headerSearchInput');
+            if (headerInput) headerInput.value = '';
+            const heroInput = document.getElementById('heroSearchInput');
+            if (heroInput) heroInput.value = '';
+
+            const minIn = document.getElementById('minPriceInput');
+            if (minIn) minIn.value = '';
+            const maxIn = document.getElementById('maxPriceInput');
+            if (maxIn) maxIn.value = '';
+
+            const sortSel = document.getElementById('sortSelect');
+            if (sortSel) sortSel.value = 'price-asc';
+
+            const catRadio = document.querySelector('input[name="catFilter"][value="All"]');
+            if (catRadio) catRadio.checked = true;
+
+            const storeRadio = document.querySelector('input[name="storeFilter"][value="All"]');
+            if (storeRadio) storeRadio.checked = true;
+
+            document.querySelectorAll('.category-card').forEach(c => {
+                if (c.dataset.cat === 'All') c.classList.add('active');
+                else c.classList.remove('active');
+            });
+
+            renderCatalog();
+        }
+    </script>
+</body>
+</html>
